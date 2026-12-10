@@ -534,7 +534,7 @@ def select_moment(
     mom_params_end = mom_params.axes_to_end()
     if mom_params.axes != mom_params_end.axes:
         data = np.moveaxis(data, mom_params.axes, mom_params_end.axes)
-        mom_params = mom_params_end
+        mom_params = mom_params_end  # pylint: disable=redefined-variable-type
 
     return _select_moment(
         data,
