@@ -295,7 +295,7 @@ def zeros_like(
     """
     if isinstance(c, CentralMomentsData):
         return wrap(  # type: ignore[no-any-return] # pyright: ignore[reportUnknownVariableType]
-            xr.zeros_like(  # pyright: ignore[reportUnknownArgumentType]
+            xr.zeros_like(  # pyright: ignore[reportUnknownArgumentType, reportUnknownMemberType]
                 c.obj,
                 dtype=dtype,
                 chunks=chunks,
@@ -376,7 +376,7 @@ def wrap_reduce_vals(  # pyrefly: ignore[inconsistent-overload]
 
 
 @docfiller.decorate
-def wrap_reduce_vals(  # ruff:ignore[too-many-arguments]
+def wrap_reduce_vals(  # ruff: ignore[too-many-arguments]
     x: ArrayLike | DataT,
     *y: ArrayLike | xr.DataArray | DataT,
     mom: Moments,
@@ -528,7 +528,7 @@ def wrap_resample_vals(  # pyrefly: ignore[inconsistent-overload]
 
 
 @docfiller.decorate
-def wrap_resample_vals(  # ruff:ignore[too-many-arguments]
+def wrap_resample_vals(  # ruff: ignore[too-many-arguments]
     x: ArrayLike | DataT,
     *y: ArrayLike | xr.DataArray | DataT,
     sampler: SamplerType,

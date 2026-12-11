@@ -845,13 +845,13 @@ class CentralMomentsABC(ABC, Generic[GenArrayT, MomParamsT]):
 
         Return
         ------
-        output : {klass}
+        {klass}
             Same type as ``self`` with ``mom_ndim=2``.
 
         See Also
         --------
         .convert.moments_to_comoments
-        """  # ruff:ignore[docstring-extraneous-parameter]
+        """  # ruff: ignore[docstring-extraneous-parameter]
         self._raise_if_not_mom_ndim_1()
         from cmomy import convert
 
@@ -1125,7 +1125,7 @@ class CentralMomentsABC(ABC, Generic[GenArrayT, MomParamsT]):
         """Standard deviation (ddof=0)."""
         if is_dataset(self._obj):
             self._raise_notimplemented_for_dataset()
-        return np.sqrt(self.var(squeeze=squeeze))  # type: ignore[return-value]
+        return np.sqrt(self.var(squeeze=squeeze))  # type: ignore[return-value]  # pyright: ignore[reportCallIssue, reportUnknownVariableType, reportArgumentType]  # ty: ignore[no-matching-overload]
 
     def cov(self) -> GenArrayT:
         """Covariance (or variance if ``mom_ndim==1``)."""

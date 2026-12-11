@@ -1425,7 +1425,7 @@ class CentralMomentsData(CentralMomentsABC[DataT, MomParamsXArray], Generic[Data
     def iter(self) -> Iterator[CentralMomentsDataArray] | Iterator[Hashable]: ...
 
     def iter(self) -> Iterator[Hashable] | Iterator[CentralMomentsDataArray]:
-        """Need this for proper typing with mypy..."""  # ruff:ignore[docstring-missing-yields]
+        """Need this for proper typing with mypy..."""  # ruff: ignore[docstring-missing-yields]
         if is_dataarray(self._obj):
             if self.ndim <= self.mom_ndim:
                 msg = "Can only iterate over wrapped DataArray with extra dimension."
@@ -1519,7 +1519,7 @@ class CentralMomentsData(CentralMomentsABC[DataT, MomParamsXArray], Generic[Data
             # TODO(wpk): different type for dtype in xarray (can be a mapping...)
             # Also can probably speed this up by validating dtype here...
             return type(self)(
-                obj=xr.zeros_like(self._obj, dtype=dtype),  # type: ignore[arg-type]  # pyright: ignore[reportCallIssue, reportArgumentType, reportUnknownArgumentType]  # pyrefly: ignore [no-matching-overload]  # ty: ignore[no-matching-overload]
+                obj=xr.zeros_like(self._obj, dtype=dtype),  # type: ignore[arg-type]  # pyright: ignore[reportCallIssue, reportArgumentType, reportUnknownArgumentType, reportUnknownMemberType]  # pyrefly: ignore [no-matching-overload]  # ty: ignore[no-matching-overload]
                 mom_params=self._mom_params,
                 fastpath=fastpath,
             )
@@ -1863,7 +1863,7 @@ class CentralMomentsData(CentralMomentsABC[DataT, MomParamsXArray], Generic[Data
     # *** .reduction -------------------------------------------------------------------
     @override
     @docfiller_data_inherit_abc()  # ty: ignore[invalid-argument-type]
-    def reduce(  # ruff:ignore[too-many-arguments]
+    def reduce(  # ruff: ignore[too-many-arguments]
         self,
         dim: DimsReduce | MissingType = MISSING,
         *,
@@ -2207,7 +2207,7 @@ class CentralMomentsData(CentralMomentsABC[DataT, MomParamsXArray], Generic[Data
         if is_dataarray(self._obj):
             return cast("CentralMomentsDataArray", self)  # type:ignore[redundant-cast]
 
-        obj = self._obj.to_array(dim=dim, name=name).transpose(..., *self.mom_dims)
+        obj = self._obj.to_dataarray(dim=dim, name=name).transpose(..., *self.mom_dims)
         return type(self)(  # type: ignore[return-value]  # pyright: ignore[reportReturnType]
             obj=obj,  # type: ignore[arg-type]  # pyright: ignore[reportArgumentType]  # ty: ignore[invalid-argument-type]
             mom_params=self._mom_params,
