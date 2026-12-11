@@ -21,6 +21,7 @@ if TYPE_CHECKING:
     )
     from typing import Any
 
+    import numpy as np
     import xarray as xr
     from numpy.typing import DTypeLike
 
@@ -204,23 +205,23 @@ def _replace_coords_from_isel_dataarray(
     drop: bool,
 ) -> xr.DataArray:
     # Taken from xarray.DataArray.isel
-    from xarray.core.indexes import isel_indexes
+    from xarray.core.indexes import isel_indexes  # pyright: ignore[reportUnknownVariableType]
 
-    indexes, index_variables = isel_indexes(template.xindexes, indexers)
+    indexes, index_variables = isel_indexes(template.xindexes, indexers)  # pyright: ignore[reportUnknownVariableType]
     coords = {}
-    for coord_name, coord_value in template._coords.items():
+    for coord_name, coord_value in template._coords.items():  # pyright: ignore[reportUnknownVariableType, reportUnknownMemberType]
         if coord_name in index_variables:
-            value = index_variables[coord_name]
+            value = index_variables[coord_name]  # pyright: ignore[reportUnknownVariableType]
         else:
             coord_indexers = {
                 k: v for k, v in indexers.items() if k in coord_value.dims
             }
             if coord_indexers:
-                value = coord_value.isel(coord_indexers)
+                value = coord_value.isel(coord_indexers)  # pyright: ignore[reportUnknownVariableType]
                 if drop and not value.ndim:
                     continue
             else:
-                value = coord_value
+                value = coord_value  # pyright: ignore[reportUnknownVariableType]
 
         coords[coord_name] = value
 
@@ -234,31 +235,31 @@ def _replace_coords_from_isel_dataset(
     drop: bool,
 ) -> xr.Dataset:
     # Taken from xarray.Dataset.isel
-    from xarray.core.indexes import isel_indexes
+    from xarray.core.indexes import isel_indexes  # pyright: ignore[reportUnknownVariableType]
     from xarray.core.utils import drop_dims_from_indexers
 
     indexers = drop_dims_from_indexers(indexers, template.dims, "raise")
-    variables: dict[Any, xr.Variable] = {}
+    variables: dict[Any, xr.Variable[Any, np.dtype[Any], Hashable]] = {}
     dims: dict[Hashable, int] = {}
     coord_names = template._coord_names.copy()
 
-    indexes, index_variables = isel_indexes(template.xindexes, indexers)
+    indexes, index_variables = isel_indexes(template.xindexes, indexers)  # pyright: ignore[reportUnknownVariableType]
 
-    for name, var in template._variables.items():
+    for name, var in template._variables.items():  # pyright: ignore[reportUnknownVariableType, reportUnknownMemberType]
         # preserve variable order
-        if name in selected._variables:
-            new_var = selected._variables[name]
+        if name in selected._variables:  # pyright: ignore[reportUnknownMemberType]
+            new_var = selected._variables[name]  # pyright: ignore[reportUnknownVariableType, reportUnknownMemberType]
         elif name in index_variables:
-            new_var = index_variables[name]
+            new_var = index_variables[name]  # pyright: ignore[reportUnknownVariableType]
         else:
             var_indexers = {k: v for k, v in indexers.items() if k in var.dims}
             if var_indexers:
-                new_var = var.isel(var_indexers)
+                new_var = var.isel(var_indexers)  # pyright: ignore[reportUnknownVariableType]
                 if drop and new_var.ndim == 0 and name in coord_names:
                     coord_names.remove(name)
                     continue
             else:
-                new_var = var
+                new_var = var  # pyright: ignore[reportUnknownVariableType]
 
         variables[name] = new_var
         if len(new_var.dims) != len(new_var.shape):  # pragma: no cover
