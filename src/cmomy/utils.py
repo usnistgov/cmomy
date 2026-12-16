@@ -1041,4 +1041,4 @@ def _vals_to_data(
         moment_kwargs["yave"] = y_[0]
     return assign_moment(
         out, moment_kwargs, mom_ndim=mom_params.ndim, mom_params=mom_params, copy=False
-    )
+    )  # ty: ignore[no-matching-overload]
