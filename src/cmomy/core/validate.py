@@ -57,7 +57,7 @@ def is_xarray(x: object) -> TypeIs[xr.Dataset | xr.DataArray]:
 
 # NOTE: got this way to make sure DataT is bound
 @final
-class is_xarray_typevar(Generic[DataT]):  # ruff:ignore[invalid-class-name]
+class is_xarray_typevar(Generic[DataT]):  # ruff:ignore[non-camel-case-class-name]
     """Class based typeis for DataT TypeVar"""
 
     @staticmethod

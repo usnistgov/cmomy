@@ -144,7 +144,7 @@ def reduce_vals(  # pyrefly: ignore[inconsistent-overload]
 
 
 @docfiller.decorate  # type: ignore[arg-type, unused-ignore]
-def reduce_vals(  # ruff:ignore[too-many-arguments]
+def reduce_vals(  # ruff:ignore[too-many-parameters]
     x: ArrayLike | DataT,
     *y: ArrayLike | xr.DataArray | DataT,
     mom: Moments,
@@ -394,7 +394,7 @@ def reduce_data(  # pyrefly: ignore[inconsistent-overload]
 
 # ** public
 @docfiller.decorate
-def reduce_data(  # ruff:ignore[too-many-arguments]  # ruff: ignore[complex-structure]
+def reduce_data(  # ruff:ignore[too-many-parameters]  # ruff: ignore[complex-structure]
     data: ArrayLike | DataT,
     *,
     axis: AxisReduceMultWrap | MissingType = MISSING,

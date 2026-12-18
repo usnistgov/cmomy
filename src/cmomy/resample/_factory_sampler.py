@@ -31,7 +31,7 @@ if TYPE_CHECKING:
 
 
 @docfiller.decorate
-def factory_sampler(  # ruff:ignore[too-many-arguments]
+def factory_sampler(  # ruff:ignore[too-many-parameters]
     sampler: SamplerType | None = None,
     *,
     # factory sampler parameters

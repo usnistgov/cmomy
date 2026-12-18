@@ -1425,7 +1425,7 @@ class CentralMomentsData(CentralMomentsABC[DataT, MomParamsXArray], Generic[Data
     def iter(self) -> Iterator[CentralMomentsDataArray] | Iterator[Hashable]: ...
 
     def iter(self) -> Iterator[Hashable] | Iterator[CentralMomentsDataArray]:
-        """Need this for proper typing with mypy..."""  # ruff: ignore[docstring-missing-yields]
+        """Need this for proper typing with mypy..."""  # ruff: ignore[missing-docstring-yields-section]
         if is_dataarray(self._obj):
             if self.ndim <= self.mom_ndim:
                 msg = "Can only iterate over wrapped DataArray with extra dimension."
@@ -1863,7 +1863,7 @@ class CentralMomentsData(CentralMomentsABC[DataT, MomParamsXArray], Generic[Data
     # *** .reduction -------------------------------------------------------------------
     @override
     @docfiller_data_inherit_abc()  # ty: ignore[invalid-argument-type]
-    def reduce(  # ruff: ignore[too-many-arguments]
+    def reduce(  # ruff: ignore[too-many-parameters]
         self,
         dim: DimsReduce | MissingType = MISSING,
         *,

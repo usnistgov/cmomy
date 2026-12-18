@@ -41,7 +41,7 @@ def create_data(
     rng,
     shapes_and_dims,
     dim,
-    **kwargs,  # ruff:ignore[unused-function-argument]
+    **kwargs,  # ruff:ignore[unused-function-parameter]
 ) -> xr.Dataset | xr.DataArray:
     if isinstance(shapes_and_dims, tuple):
         shape, dims = shapes_and_dims

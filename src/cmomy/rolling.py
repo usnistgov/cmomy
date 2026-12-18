@@ -377,7 +377,7 @@ def rolling_data(  # pyrefly: ignore[inconsistent-overload]
 
 
 @docfiller.decorate
-def rolling_data(  # ruff:ignore[too-many-arguments]
+def rolling_data(  # ruff:ignore[too-many-parameters]
     data: ArrayLike | DataT,
     *,
     window: int,
@@ -647,7 +647,7 @@ def rolling_vals(  # pyrefly: ignore[inconsistent-overload]
 
 
 @docfiller.decorate
-def rolling_vals(  # ruff:ignore[too-many-arguments]
+def rolling_vals(  # ruff:ignore[too-many-parameters]
     x: ArrayLike | DataT,
     *y: ArrayLike | xr.DataArray | DataT,
     mom: Moments,
@@ -953,7 +953,7 @@ def rolling_exp_data(  # pyrefly: ignore[inconsistent-overload]
 
 
 @docfiller.decorate
-def rolling_exp_data(  # ruff:ignore[too-many-arguments]
+def rolling_exp_data(  # ruff:ignore[too-many-parameters]
     data: ArrayLike | DataT,
     alpha: ArrayLike | xr.DataArray | xr.Dataset,
     *,
@@ -1282,7 +1282,7 @@ def rolling_exp_vals(  # pyrefly: ignore[inconsistent-overload]
 
 
 @docfiller.decorate
-def rolling_exp_vals(  # ruff:ignore[too-many-arguments]
+def rolling_exp_vals(  # ruff:ignore[too-many-parameters]
     x: ArrayLike | DataT,
     *y: ArrayLike | xr.DataArray | DataT,
     alpha: ArrayLike | xr.DataArray | DataT,

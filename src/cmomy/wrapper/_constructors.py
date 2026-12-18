@@ -376,7 +376,7 @@ def wrap_reduce_vals(  # pyrefly: ignore[inconsistent-overload]
 
 
 @docfiller.decorate
-def wrap_reduce_vals(  # ruff: ignore[too-many-arguments]
+def wrap_reduce_vals(  # ruff: ignore[too-many-parameters]
     x: ArrayLike | DataT,
     *y: ArrayLike | xr.DataArray | DataT,
     mom: Moments,
@@ -528,7 +528,7 @@ def wrap_resample_vals(  # pyrefly: ignore[inconsistent-overload]
 
 
 @docfiller.decorate
-def wrap_resample_vals(  # ruff: ignore[too-many-arguments]
+def wrap_resample_vals(  # ruff: ignore[too-many-parameters]
     x: ArrayLike | DataT,
     *y: ArrayLike | xr.DataArray | DataT,
     sampler: SamplerType,

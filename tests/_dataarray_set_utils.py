@@ -121,7 +121,7 @@ def do_wrap_resample_vals(*args, sampler=None, **kwargs):
     return cmomy.wrap_resample_vals(*args, sampler=sampler, **kwargs).obj  # ty: ignore[no-matching-overload]
 
 
-def do_moveaxis(data, **kwargs):  # ruff:ignore[unused-function-argument]
+def do_moveaxis(data, **kwargs):  # ruff:ignore[unused-function-parameter]
     return cmomy.moveaxis(data, 0, 0)
 
 
