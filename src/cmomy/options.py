@@ -63,7 +63,7 @@ _VALIDATORS: dict[str, Callable[[Any], bool]] = {
 _SETTERS: dict[str, Callable[[Any], Any]] = {}
 
 
-class set_options:  # ruff:ignore[invalid-class-name]
+class set_options:  # ruff:ignore[non-camel-case-class-name]
     """
     Set options for xarray in a controlled context.
 
@@ -116,5 +116,5 @@ class set_options:  # ruff:ignore[invalid-class-name]
     def __enter__(self) -> None:
         return
 
-    def __exit__(self, type: object, value: object, traceback: object) -> None:  # ruff:ignore[builtin-argument-shadowing] # pylint: disable=redefined-builtin)
+    def __exit__(self, type: object, value: object, traceback: object) -> None:  # ruff:ignore[builtin-parameter-shadowing] # pylint: disable=redefined-builtin)
         self._apply_update(self.old)

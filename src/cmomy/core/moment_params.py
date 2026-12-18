@@ -233,7 +233,7 @@ class MomParamsArrayOptional(MomParamsBase):
         ndim: int | None = None,
         axes: int | Sequence[int] | None = None,
         default_ndim: MomNDim | None = None,
-        dims: Any = None,  # ruff:ignore[unused-class-method-argument]  # in case pass dims parameter, it will be ignored.
+        dims: Any = None,  # ruff:ignore[unused-class-method-parameter]  # in case pass dims parameter, it will be ignored.
     ) -> Self:
         """Create from parameters."""
         if cls._OPTIONAL and ndim is None and axes is None and default_ndim is None:

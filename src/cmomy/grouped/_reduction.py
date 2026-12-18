@@ -205,7 +205,7 @@ def reduce_data_grouped(  # pyrefly: ignore[inconsistent-overload]
 
 # *** public
 @docfiller.decorate  # type: ignore[arg-type, unused-ignore]  # error with python3.13.  Flags passed != expected, but they're the same...
-def reduce_data_grouped(  # ruff:ignore[too-many-arguments]
+def reduce_data_grouped(  # ruff:ignore[too-many-parameters]
     data: ArrayLike | DataT,
     by: ArrayLike,
     *,
@@ -556,7 +556,7 @@ def reduce_data_indexed(  # pyrefly: ignore[inconsistent-overload]
 
 # *** public
 @docfiller.decorate  # type: ignore[arg-type, unused-ignore]
-def reduce_data_indexed(  # ruff:ignore[too-many-arguments]
+def reduce_data_indexed(  # ruff:ignore[too-many-parameters]
     data: ArrayLike | DataT,
     *,
     index: ArrayLike,
@@ -913,7 +913,7 @@ def reduce_vals_grouped(  # pyrefly: ignore[inconsistent-overload]
 
 
 @docfiller.decorate
-def reduce_vals_grouped(  # ruff:ignore[too-many-arguments]
+def reduce_vals_grouped(  # ruff:ignore[too-many-parameters]
     x: ArrayLike | DataT,
     *y: ArrayLike | xr.DataArray | DataT,
     by: ArrayLike,
@@ -1213,7 +1213,7 @@ def reduce_vals_indexed(  # pyrefly: ignore[inconsistent-overload]
 
 
 @docfiller.decorate
-def reduce_vals_indexed(  # ruff:ignore[too-many-arguments]
+def reduce_vals_indexed(  # ruff:ignore[too-many-parameters]
     x: ArrayLike | DataT,
     *y: ArrayLike | xr.DataArray | DataT,
     index: ArrayLike,

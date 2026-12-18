@@ -148,7 +148,7 @@ def resample_data(  # pyrefly: ignore[inconsistent-overload]
 
 # ** Public api
 @docfiller.decorate  # type: ignore[arg-type,unused-ignore]
-def resample_data(  # ruff:ignore[too-many-arguments]
+def resample_data(  # ruff:ignore[too-many-parameters]
     data: ArrayLike | DataT,
     *,
     sampler: SamplerType,
@@ -418,7 +418,7 @@ def resample_vals(  # pyrefly: ignore[inconsistent-overload]
 
 # ** public api
 @docfiller.decorate  # type: ignore[arg-type,unused-ignore]
-def resample_vals(  # ruff:ignore[too-many-arguments]
+def resample_vals(  # ruff:ignore[too-many-parameters]
     x: ArrayLike | DataT,
     *y: ArrayLike | xr.DataArray | DataT,
     sampler: SamplerType,
@@ -712,7 +712,7 @@ def jackknife_data(  # pyrefly: ignore[inconsistent-overload]
 
 
 @docfiller.decorate  # type: ignore[arg-type,unused-ignore]
-def jackknife_data(  # ruff:ignore[too-many-arguments]
+def jackknife_data(  # ruff:ignore[too-many-parameters]
     data: ArrayLike | DataT,
     data_reduced: ArrayLike | DataT | None = None,
     *,
@@ -1052,7 +1052,7 @@ def jackknife_vals(
 
 
 @docfiller.decorate
-def jackknife_vals(  # ruff:ignore[too-many-arguments]
+def jackknife_vals(  # ruff:ignore[too-many-parameters]
     x: ArrayLike | DataT,
     *y: ArrayLike | xr.DataArray | DataT,
     data_reduced: ArrayLike | DataT | None = None,

@@ -365,7 +365,7 @@ def cumulative(  # pyrefly: ignore[inconsistent-overload]
 
 
 @docfiller.decorate
-def cumulative(  # ruff:ignore[too-many-arguments]
+def cumulative(  # ruff:ignore[too-many-parameters]
     values_in: ArrayLike | DataT,
     *,
     axis: AxisReduceWrap | MissingType = MISSING,

@@ -150,9 +150,9 @@ def _parser_args(args: Sequence[str] | None = None) -> argparse.Namespace:
         @override
         def __call__(
             self,
-            parser: ArgumentParser,  # ruff:ignore[unused-method-argument]
+            parser: ArgumentParser,  # ruff:ignore[unused-method-parameter]
             namespace: Namespace,
-            values: object,  # ruff:ignore[unused-method-argument]
+            values: object,  # ruff:ignore[unused-method-parameter]
             option_string: str | None = None,
         ) -> None:
             setattr(
