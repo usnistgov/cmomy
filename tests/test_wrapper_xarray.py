@@ -28,7 +28,7 @@ def c_dataset() -> cmomy.CentralMomentsData[xr.Dataset]:
 
 
 def get_first(c) -> cmomy.CentralMomentsData[xr.DataArray]:
-    return next(iter(c.values()))
+    return next(iter(c.values()))  # type: ignore[no-any-return]
 
 
 def test_init_error() -> None:
