@@ -639,7 +639,7 @@ class MomParamsXArrayOptional(MomParamsBase):
             axis = data.get_axis_num(dim)
         elif axis is not MISSING:
             axis = self.normalize_axis_index(
-                axis=axis,  # type: ignore[arg-type]
+                axis=axis,
                 data_ndim=data.ndim,
             )
             dim = data.dims[axis]

@@ -159,7 +159,7 @@ def block_by(
         raise ValueError(msg)
 
     if mode not in {"drop_first", "drop_last", "expand_first", "expand_last"}:
-        msg = f"Unknown {mode=}"
+        msg = f"Unknown {mode=}"  # type: ignore[unreachable]
         raise ValueError(msg)
 
     nblock = ndat // block

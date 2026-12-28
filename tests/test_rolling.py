@@ -300,7 +300,7 @@ def test_rolling_weights(rng, mom_ndim, window, min_periods, center, missing) ->
         idx = [0, *range(5, 5 + window + 1), *list(idx)]
 
         data[idx, ...] = np.nan
-        data[idx, ..., *(0,) * mom_ndim] = 0.0
+        data[idx, ..., *(0,) * mom_ndim] = 0.0  # type: ignore[index]
 
     out = cmomy.rolling.rolling_data(data, **kws, axis=0, mom_ndim=mom_ndim)
     data_rolling = cmomy.rolling.construct_rolling_window_array(
