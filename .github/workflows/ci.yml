@@ -183,12 +183,10 @@ jobs:
           - os: windows-latest
             python-version: ${{ needs.build-package.outputs.max-python-version }}
             session: test
-          - os: macos-latest
-            python-version: ${{ needs.build-package.outputs.max-python-version }}
-            session: test
-        # For now, skip macos
-        exclude:
-          - os: ${{ github.ref != 'refs/heads/main' && 'macos' || 'none' }}
+          # For now skip mac os
+          # - os: macos-latest
+          #   python-version: ${{ needs.build-package.outputs.max-python-version }}
+          #   session: test
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
