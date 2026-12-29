@@ -1584,7 +1584,7 @@ class CentralMomentsData(CentralMomentsABC[DataT, MomParamsXArray], Generic[Data
             If ``self.obj`` is a :class:`~xarray.Dataset`, passing a mapping will update only certain variables.
         """
         dtype = astype_dtype_dict(self._obj, dtype)
-        # Reimplement with a a full new_like to defer dtype check to __init__
+        # Reimplement with a full new_like to defer dtype check to __init__
         return self.new_like(
             obj=self._obj.astype(  # pyright: ignore[reportUnknownMemberType]
                 dtype, order=order, casting=casting, subok=subok, copy=copy
@@ -1913,7 +1913,7 @@ class CentralMomentsData(CentralMomentsABC[DataT, MomParamsXArray], Generic[Data
         This is a new feature, and subject to change. In particular, the
         current implementation is not smart about the output coordinates and
         dimensions, and is inconsistent with :meth:`xarray.DataArray.groupby`.
-        It is up the the user to manipulate the dimensions/coordinates. output
+        It is up to the user to manipulate the dimensions/coordinates. output
         dimensions and coords simplistically.
 
         Examples

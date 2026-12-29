@@ -125,7 +125,7 @@ def bootstrap_confidence_interval(
 
     Returns
     -------
-    confindence_interval : ndarray
+    confidence_interval : ndarray
         Array of confidence intervals. ``confidence_interval[i, ...]``
         corresponds ``alphas[i]``. That is, ``confidence_interval.shape =
         (nalpha, shape[0], ..., shape[axis-1], shape[axis+1], ...)`` Where ``shape =

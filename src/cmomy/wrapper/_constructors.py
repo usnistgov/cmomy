@@ -273,7 +273,7 @@ def zeros_like(
     chunked_array_type: str, optional
         Which chunked array type to coerce the underlying data array to.
         Defaults to 'dask' if installed, else whatever is registered via the
-        `ChunkManagerEnetryPoint` system. Experimental API that should not be
+        `ChunkManagerEntrypoint` system. Experimental API that should not be
         relied upon.
     from_array_kwargs: dict, optional
         Additional keyword arguments passed on to the

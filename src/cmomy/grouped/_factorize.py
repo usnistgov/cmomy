@@ -35,7 +35,7 @@ def factor_by(
     codes : ndarray of int
         Indexer into ``groups``.
     groups : list or :class:`pandas.Index`
-        Unique group names (excluding negative or ``None`` Values.)
+        Unique group names (excluding negative or ``None`` values.)
 
     See Also
     --------
@@ -199,7 +199,7 @@ def factor_by_to_index(
     end : ndarray
         See ``index``.
     groups : list or :class:`pandas.Index`
-        Unique groups in `group_idx` (excluding Negative or ``None`` values in
+        Unique groups in `group_idx` (excluding negative or ``None`` values in
         ``group_idx`` if ``exclude_negative`` is ``True``).
 
     See Also

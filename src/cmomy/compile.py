@@ -2,7 +2,7 @@
 Pre-compile ``numba`` based core routines (:mod:`cmomy.compile`)
 ===================================================================
 
-This can be called from python using :func:``load_numba_modules`` or from
+This can be called from python using :func:`load_numba_modules` or from
 the command line with
 
 .. code-block:: console
@@ -82,7 +82,7 @@ def load_numba_modules(
 
     Default is to include all submodules. To override, set
     ``include_all=False``, and select other packages manually. For example, to
-    only load resampling with with co-moments, use
+    only load resampling with co-moments, use
     ``load_numba_modules(include_all=False, include_cov=True,
     include_resample=True)``.
 

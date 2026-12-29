@@ -204,7 +204,7 @@ ArrayOrderACF: TypeAlias = Literal["A", "C", "F"] | None
 ArrayOrderKACF: TypeAlias = Literal["K", "A", "C", "F"] | None
 #: Casting rules
 Casting = Literal["no", "equiv", "safe", "same_kind", "unsafe"]
-#: What to do if missing a core dimensions.
+#: What to do if missing a core dimension.
 MissingCoreDimOptions = Literal["raise", "copy", "drop"]
 #: Moment names.
 SelectMoment = Literal[
