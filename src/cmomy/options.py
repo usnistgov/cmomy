@@ -2,7 +2,7 @@
 Sets up options (:mod:`cmomy.options`)
 ======================================
 
-Options can be set temporaraliy with ``set_options`` or via environment variables.
+Options can be set temporarily with ``set_options`` or via environment variables.
 
 """
 
@@ -88,7 +88,7 @@ class set_options:  # ruff:ignore[non-camel-case-class-name]
 
     Notes
     -----
-    You can turn off options setrting the corresponding environment variable to
+    You can turn off options by setting the corresponding environment variable to
     0. For example to turn off caching, you can set ``CMOMY_NUMBA_CACHE=0``.
     These only take effect at load time, so make sure the variable is set
     before importing ``cmomy``.

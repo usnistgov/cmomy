@@ -286,9 +286,9 @@ def replace_coords_from_isel(
     **indexers_kwargs: Any,
 ) -> DataT:
     """
-    Replace coords in selected with coords from coords from template.isel(...).
+    Replace coords in selected with coords from template.isel(...).
 
-    This assumes that `selected` is the result of soe operation, and that indexeding
+    This assumes that `selected` is the result of some operation, and that indexing
     ``template`` will give the correct coordinates/indexed.
 
     Useful for adding back coordinates to reduced object.
