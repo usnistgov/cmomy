@@ -2,8 +2,19 @@
 
 <!-- markdownlint-disable-file -->
 
-
 Changelog for `cmomy`
+
+## 1.2.2
+
+Released on 2026-12-30.
+
+### Documentation
+
+- docs: fix typos in docstrings and comments ([#366](https://github.com/usnistgov/cmomy/pull/366))
+
+### Contributors
+
+- [@Avicennasis](https://github.com/Avicennasis)
 
 ## 1.2.1
 
