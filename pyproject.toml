@@ -98,7 +98,7 @@ docs-spelling = [
 ipython = [ "ipython" ]
 mypy = [ "mypy[faster-cache]>=2.5.0" ]
 notebook = [ "ipykernel", "nbclient" ]
-nox = [ "dotenv", "nox>=2026.10.20" ]
+nox = [ "dotenv", "nox>=2026.12.24" ]
 numpy1 = [ "numpy<2.0" ]
 numpy2 = [ "numpy>2.0" ]
 pylint = [ "pylint" ]
